@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeaSmart Global S.r.l.s. - Travel-Tech Corporate</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        /* ==================== CSS VARIABLES ==================== */
+        :root {
+            --primary-blue: #0ea5e9;
+            --primary-green: #10b981;
+            --accent-orange: #f59e0b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.10);
+            
+            /* Typography */
+            --font-display: 'Poppins', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            /* Spacing */
+            --section-padding: 120px;
+            --container-max: 1280px;
+        }
+        
+        /* ==================== RESET & BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* ==================== TYPOGRAPHY ==================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 2.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        /* ==================== LAYOUT UTILITIES ==================== */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section {
+            padding: var(--section-padding) 0;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-subtitle {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-family: var(--font-body);
+        }
+        
+        /* ==================== HEADER / NAVIGATION ==================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--bg-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(14, 165, 233, 0.08);
+            color: var(--primary-blue);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+        
+        .hero h1 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .hero-stat {
+            text-align: left;
+        }
+        
+        .hero-stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-family: var(--font-display);
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        /* ==================== CARDS ==================== */
+        .card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+        
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1));
+        }
+        
+        .card h3 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* ==================== KPI CARDS ==================== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .kpi-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .kpi-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .kpi-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-family: var(--font-display);
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .kpi-card:nth-child(1) .kpi-value { animation-delay: 0.1s; }
+        .kpi-card:nth-child(2) .kpi-value { animation-delay: 0.2s; }
+        .kpi-card:nth-child(3) .kpi-value { animation-delay: 0.3s; }
+        .kpi-card:nth-child(4) .kpi-value { animation-delay: 0.4s; }
+        
+        .kpi-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .kpi-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary-green);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        /* ==================== MARKET ANALYSIS ==================== */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+        
+        /* ==================== BUSINESS MODEL ==================== */
+        .business-model-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+        
+        .revenue-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        
+        .revenue-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .revenue-card.saas::before {
+            background: var(--primary-blue);
+        }
+        
+        .revenue-card.commission::before {
+            background: var(--primary-green);
+        }
+        
+        .revenue-card.assets::before {
+            background: var(--accent-orange);
+        }
+        
+        .revenue-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .revenue-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .revenue-percentage {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-family: var(--font-display);
+            margin-bottom: 0.5rem;
+        }
+        
+        .revenue-card.commission .revenue-percentage {
+            color: var(--primary-green);
+        }
+        
+        .revenue-card.assets .revenue-percentage {
+            color: var(--accent-orange);
+        }
+        
+        .revenue-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .revenue-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .revenue-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .revenue-list li::before {
+            content: '✓';
+            color: var(--primary-green);
+            font-weight: 700;
+            margin-right: 0.75rem;
+        }
+        
+        /* ==================== TIMELINE ==================== */
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+        }
+        
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+        
+        .timeline-item {
+            position: relative;
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+        }
+        
+        .timeline-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-blue);
+        }
+        
+        .timeline-year {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-family: var(--font-display);
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-content {
+            list-style: none;
+        }
+        
+        .timeline-content li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-content li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.9rem;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+        }
+        
+        /* ==================== CHART SECTION ==================== */
+        .chart-container {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+        
+        .chart-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* ==================== INVESTOR DECK ==================== */
+        .deck-container {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 4rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .deck-preview {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 4rem;
+            margin-top: 2rem;
+            border: 2px dashed var(--border-color);
+        }
+        
+        .deck-icon {
+            font-size: 4rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+        
+        .deck-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+        
+        .deck-cta:hover {
+            background: #0284c7;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+        }
+        
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-display);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+        
+        .footer-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-display);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .hero-stats,
+            .kpi-grid,
+            .market-grid,
+            .business-model-grid,
+            .timeline-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 80px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-menu {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero {
+                padding-top: 140px;
+                padding-bottom: 80px;
+            }
+            
+            .hero-stats,
+            .kpi-grid,
+            .market-grid,
+            .business-model-grid,
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        /* ==================== UTILITY CLASSES ==================== */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-4 {
+            margin-bottom: 4rem;
+        }
+        
+        .mt-4 {
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <a href="#" class="logo">
+                <div class="logo-icon">SS</div>
+                <span>SeaSmart Global</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#azienda" class="nav-link">Azienda</a></li>
+                <li><a href="#mercato" class="nav-link">Mercato</a></li>
+                <li><a href="#business-model" class="nav-link">Business Model</a></li>
+                <li><a href="#strategia" class="nav-link">Piano Strategico</a></li>
+                <li><a href="#investor" class="nav-link">Investor Deck</a></li>
+                <li><a href="#contatti" class="nav-link">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="azienda">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">Travel-Tech B2B2C Platform</span>
+                <h1>Lo Standard Globale per il Turismo Esperienziale</h1>
+                <p class="hero-description">
+                    SeaSmart Global è una startup travel-tech che integra soluzioni SaaS per PMI turistiche, 
+                    marketplace di esperienze locali e asset proprietari, creando un ecosistema completo 
+                    per la trasformazione digitale del settore turistico.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value" data-target="10000">0</div>
+                        <div class="hero-stat-label">Partner Target</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">33.8M€</div>
+                        <div class="hero-stat-label">Fatturato 2029</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">120M€</div>
+                        <div class="hero-stat-label">Valutazione Target</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value" data-target="25">0</div>
+                        <div class="hero-stat-label">Paesi Target</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EXECUTIVE SUMMARY ==================== -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Executive Summary</div>
+                <h2>Obiettivi Strategici 2026-2029</h2>
+                <p style="max-width: 700px; margin: 0 auto;">
+                    Un piano di crescita strutturato su quattro pilastri: validazione tecnologica, 
+                    espansione nazionale, internazionalizzazione europea e consolidamento globale.
+                </p>
+            </div>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value">10,000+</div>
+                    <div class="kpi-label">Partner Target</div>
+                    <div class="kpi-badge">2029</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">33.8M€</div>
+                    <div class="kpi-label">Fatturato</div>
+                    <div class="kpi-badge">Proiezione</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">120M€</div>
+                    <div class="kpi-label">Valutazione</div>
+                    <div class="kpi-badge">Target</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">25</div>
+                    <div class="kpi-label">Paesi</div>
+                    <div class="kpi-badge">Globale</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MARKET ANALYSIS ==================== -->
+    <section class="section" id="mercato">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Analisi di Mercato</div>
+                <h2>Opportunità e Posizionamento</h2>
+            </div>
+            
+            <div class="market-grid">
+                <div class="card">
+                    <div class="card-icon" style="color: #ef4444;">🎯</div>
+                    <h3>Problemi del Mercato</h3>
+                    <p>
+                        Frammentazione estrema degli operatori, bassa digitalizzazione delle PMI turistiche, 
+                        dipendenza da OTA internazionali, assenza di strumenti integrati per la gestione completa.
+                    </p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon" style="color: var(--primary-green);">📈</div>
+                    <h3>Opportunità</h3>
+                    <p>
+                        Mercato europeo del turismo esperienziale da €310Mrd, crescita annua del 12%, 
+                        tendenza verso autenticità locale, shift post-COVID verso esperienze sicure e controllate.
+                    </p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon" style="color: var(--primary-blue);">🚀</div>
+                    <h3>Posizionamento SeaSmart</h3>
+                    <p>
+                        Unica piattaforma che integra SaaS gestionale, marketplace esperienze e asset proprietari. 
+                        Approccio white-label per partner, controllo qualità end-to-end, modello B2B2C scalabile.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BUSINESS MODEL ==================== -->
+    <section class="section" id="business-model" style="background: white;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Modello di Business</div>
+                <h2>Tre Flussi di Ricavo Integrati</h2>
+                <p style="max-width: 700px; margin: 0 auto;">
+                    Un modello diversificato che combina ricavi ricorrenti SaaS, commissioni marketplace 
+                    e margini proprietari per massimizzare stabilità e crescita.
+                </p>
+            </div>
+            
+            <div class="business-model-grid">
+                <!-- SaaS Revenue -->
+                <div class="revenue-card saas">
+                    <div class="revenue-icon">💼</div>
+                    <h3>SaaS Platform</h3>
+                    <div class="revenue-percentage">45%</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Licenze ricorrenti per PMI turistiche
+                    </p>
+                    <ul class="revenue-list">
+                        <li>Gestione prenotazioni</li>
+                        <li>CRM clienti</li>
+                        <li>Analytics avanzate</li>
+                        <li>Integrazione PMS</li>
+                        <li>White-label per partner</li>
+                    </ul>
+                </div>
+                
+                <!-- Marketplace Commission -->
+                <div class="revenue-card commission">
+                    <div class="revenue-icon">🛒</div>
+                    <h3>Marketplace</h3>
+                    <div class="revenue-percentage">35%</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Commissioni su transazioni
+                    </p>
+                    <ul class="revenue-list">
+                        <li>12-18% per transazione</li>
+                        <li>Esperienze locali</li>
+                        <li>Servizi turistici</li>
+                        <li>Pacchetti integrati</li>
+                        <li>Upselling dinamico</li>
+                    </ul>
+                </div>
+                
+                <!-- Proprietary Assets -->
+                <div class="revenue-card assets">
+                    <div class="revenue-icon">🏨</div>
+                    <h3>Asset Proprietari</h3>
+                    <div class="revenue-percentage">20%</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Margini diretti da strutture owned
+                    </p>
+                    <ul class="revenue-list">
+                        <li>Hotel boutique</li>
+                        <li>Stabilimenti balneari</li>
+                        <li>Ristoranti tematici</li>
+                        <li>Centri esperienziali</li>
+                        <li>Margine 40-60%</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Growth Chart -->
+            <div class="chart-container">
+                <h3 class="text-center" style="margin-bottom: 2rem;">Proiezione Crescita Fatturato 2026-2029</h3>
+                <div class="chart-wrapper">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STRATEGIC PLAN ==================== -->
+    <section class="section" id="strategia">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Roadmap Strategica</div>
+                <h2>Piano di Espansione 2026-2029</h2>
+                <p style="max-width: 700px; margin: 0 auto;">
+                    Crescita progressiva dal mercato locale italiano fino alla presenza globale, 
+                    con milestone chiari e misurabili per ogni fase.
+                </p>
+            </div>
+            
+            <div class="timeline-grid">
+                <!-- 2026 -->
+                <div class="timeline-item">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-title">Validazione</div>
+                    <ul class="timeline-content">
+                        <li>MVP SaaS completo</li>
+                        <li>50 partner pilota</li>
+                        <li>Prime 3 strutture owned</li>
+                        <li>Break-even operativo</li>
+                        <li>Seed funding €500K</li>
+                    </ul>
+                </div>
+                
+                <!-- 2027 -->
+                <div class="timeline-item">
+                    <div class="timeline-year">2027</div>
+                    <div class="timeline-title">Scaling Italia</div>
+                    <ul class="timeline-content">
+                        <li>500 partner attivi</li>
+                        <li>12 strutture owned</li>
+                        <li>3M€ fatturato</li>
+                        <li>Profittabilità EBITDA</li>
+                        <li>Serie A €2M</li>
+                    </ul>
+                </div>
+                
+                <!-- 2028 -->
+                <div class="timeline-item">
+                    <div class="timeline-year">2028</div>
+                    <div class="timeline-title">Europa + Asset</div>
+                    <ul class="timeline-content">
+                        <li>2,500 partner EU</li>
+                        <li>25 asset premium</li>
+                        <li>12M€ fatturato</li>
+                        <li>5 paesi europei</li>
+                        <li>Serie B €8M</li>
+                    </ul>
+                </div>
+                
+                <!-- 2029 -->
+                <div class="timeline-item">
+                    <div class="timeline-year">2029</div>
+                    <div class="timeline-title">Globale + API</div>
+                    <ul class="timeline-content">
+                        <li>10,000+ partner globali</li>
+                        <li>50 asset strategici</li>
+                        <li>33.8M€ fatturato</li>
+                        <li>25 paesi attivi</li>
+                        <li>Apertura API pubbliche</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INVESTOR DECK ==================== -->
+    <section class="section" id="investor" style="background: white;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Per Investitori</div>
+                <h2>Investor Deck & Materiali</h2>
+            </div>
+            
+            <div class="deck-container">
+                <div class="deck-preview">
+                    <div class="deck-icon">📊</div>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">
+                        Pitch Deck Completo
+                    </h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                        Presentazione dettagliata con analisi di mercato, competitive landscape, 
+                        proiezioni finanziarie e strategia di go-to-market. Disponibile su richiesta per investitori qualificati.
+                    </p>
+                    <a href="#contatti" class="deck-cta">
+                        <span>Richiedi Accesso</span>
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem;">
+                    <div class="card">
+                        <div class="card-icon" style="color: var(--primary-blue);">📈</div>
+                        <h3>Financial Model</h3>
+                        <p>Proiezioni dettagliate 5 anni, analisi sensitività, scenari conservativi e ottimistici.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="color: var(--primary-green);">🎯</div>
+                        <h3>Market Research</h3>
+                        <p>Analisi competitiva, sizing di mercato, trend macro e micro del settore travel-tech.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="color: var(--accent-orange);">👥</div>
+                        <h3>Team & Advisory</h3>
+                        <p>Background del team fondatore, advisory board, partner strategici e competenze chiave.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" id="contatti">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <div class="logo-icon">SS</div>
+                        SeaSmart Global
+                    </div>
+                    <p class="footer-description">
+                        La piattaforma travel-tech che sta ridefinendo il turismo esperienziale globale 
+                        attraverso innovazione tecnologica e qualità del servizio.
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="footer-title">Azienda</div>
+                    <ul class="footer-links">
+                        <li><a href="#azienda">Chi Siamo</a></li>
+                        <li><a href="#mercato">Mercato</a></li>
+                        <li><a href="#business-model">Business Model</a></li>
+                        <li><a href="#strategia">Strategia</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="footer-title">Investitori</div>
+                    <ul class="footer-links">
+                        <li><a href="#investor">Investor Deck</a></li>
+                        <li><a href="#">Financial Model</a></li>
+                        <li><a href="#">Team</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="footer-title">Contatti</div>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@seasmart.global">info@seasmart.global</a></li>
+                        <li><a href="mailto:investors@seasmart.global">investors@seasmart.global</a></li>
+                        <li><a href="tel:+39">+39 XXX XXX XXXX</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                © 2026 SeaSmart Global S.r.l.s. - P.IVA XXXXXXXXXX - Tutti i diritti riservati.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==================== HEADER SCROLL EFFECT ====================
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ==================== COUNTER ANIMATION ====================
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('.hero-stat-value[data-target]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString() + '+';
+                    }
+                };
+                
+                updateCounter();
+            });
+        };
+
+        // Start counter animation when page loads
+        window.addEventListener('load', () => {
+            setTimeout(animateCounters, 500);
+        });
+
+        // ==================== CHART.JS - REVENUE PROJECTION ====================
+        const ctx = document.getElementById('revenueChart');
+        
+        const revenueChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2026', '2027', '2028', '2029'],
+                datasets: [
+                    {
+                        label: 'SaaS Revenue',
+                        data: [0.3, 1.35, 5.4, 15.2],
+                        borderColor: '#0ea5e9',
+                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Marketplace Commission',
+                        data: [0.2, 1.05, 4.2, 11.8],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Asset Revenue',
+                        data: [0.1, 0.6, 2.4, 6.8],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            font: {
+                                family: 'Montserrat',
+                                size: 13,
+                                weight: '600'
+                            },
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(30, 41, 59, 0.95)',
+                        padding: 16,
+                        titleFont: {
+                            family: 'Poppins',
+                            size: 14,
+                            weight: '600'
+                        },
+                        bodyFont: {
+                            family: 'Montserrat',
+                            size: 13
+                        },
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': €' + context.parsed.y + 'M';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.5)',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Montserrat',
+                                size: 12
+                            },
+                            callback: function(value) {
+                                return '€' + value + 'M';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Montserrat',
+                                size: 12,
+                                weight: '600'
+                            }
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                }
+            }
+        });
+
+        // ==================== SMOOTH SCROLL ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== SCROLL ANIMATIONS ====================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards and timeline items
+        document.querySelectorAll('.card, .timeline-item, .kpi-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // ==================== PRESENTATION MODE (BONUS) ====================
+        let presentationMode = false;
+
+        document.addEventListener('keydown', (e) => {
+            // Press 'P' to toggle presentation mode
+            if (e.key === 'p' || e.key === 'P') {
+                presentationMode = !presentationMode;
+                
+                if (presentationMode) {
+                    document.body.style.overflow = 'hidden';
+                    document.querySelector('.header').style.display = 'none';
+                    document.querySelector('.footer').style.display = 'none';
+                    alert('Modalità Presentazione Attivata\n\nUsa le frecce ↑↓ per navigare tra le sezioni\nPremi "P" per uscire');
+                } else {
+                    document.body.style.overflow = 'auto';
+                    document.querySelector('.header').style.display = 'block';
+                    document.querySelector('.footer').style.display = 'block';
+                }
+            }
+            
+            // Navigate sections in presentation mode
+            if (presentationMode) {
+                const sections = document.querySelectorAll('.section, .hero');
+                const currentScroll = window.pageYOffset;
+                let currentSection = 0;
+                
+                sections.forEach((section, index) => {
+                    if (section.offsetTop <= currentScroll + 100) {
+                        currentSection = index;
+                    }
+                });
+                
+                if (e.key === 'ArrowDown' && currentSection < sections.length - 1) {
+                    sections[currentSection + 1].scrollIntoView({ behavior: 'smooth' });
+                } else if (e.key === 'ArrowUp' && currentSection > 0) {
+                    sections[currentSection - 1].scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+
+        console.log('%c🚀 SeaSmart Global - Corporate Site', 'font-size: 20px; font-weight: bold; color: #0ea5e9;');
+        console.log('%cPremi "P" per attivare la modalità presentazione', 'font-size: 12px; color: #64748b;');
+    </script>
+</body>
+</html>
